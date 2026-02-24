@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!--
+    index.html — FairMed Home Page
+    Written by: [Your Name / Team Member Name]
+    User Story: Navigation landing page for all user types
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FairMed – Missouri Medicaid Employment Verification</title>
+    <style>
+        /* ---- Accessibility / Dyslexia-Friendly Styles ----
+           User Story: "I want clear labels and consistent layout so I can
+           complete my application without confusion."
+           - Large sans-serif font (easier for dyslexic users)
+           - High contrast colors
+           - Generous spacing
+        */
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            background-color: #f4f6f9;
+            color: #222;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #003a70; /* Missouri state blue */
+            color: white;
+            padding: 20px 40px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2em;
+        }
+        header p {
+            margin: 5px 0 0 0;
+            font-size: 1em;
+            color: #cce0ff;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .card h2 {
+            color: #003a70;
+            margin-top: 0;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #003a70;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background-color: #00509e;
+        }
+        .btn-secondary {
+            background-color: #555;
+            margin-left: 10px;
+        }
+        .info-box {
+            background-color: #e8f0fe;
+            border-left: 5px solid #003a70;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        footer {
+            text-align: center;
+            color: #888;
+            font-size: 0.85em;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🏥 FairMed</h1>
+    <p>Missouri Medicaid Employment Verification System</p>
+</header>
+
+<div class="container">
+
+    <div class="info-box">
+        <strong>Important:</strong> Under Missouri's Medicaid work requirements, most adults must
+        work or participate in qualifying activities for at least <strong>80 hours per month</strong>
+        to remain eligible for Medicaid benefits.
+    </div>
+
+    <div class="card">
+        <h2>Apply or Submit Your Employment Verification</h2>
+        <p>
+            Submit your employment information to verify that you meet Medicaid work requirements.
+            The form is simple and takes about 5 minutes to complete.
+        </p>
+        <a href="/apply" class="btn">Start Application</a>
+    </div>
+
+    <div class="card">
+        <h2>Check Your Verification Status</h2>
+        <p>
+            Already submitted? Use your confirmation number to check whether your
+            employment verification has been approved, denied, or is still pending.
+        </p>
+        <a href="/status" class="btn btn-secondary">Check Status</a>
+    </div>
+
+    <div class="card">
+        <h2>No Internet Access?</h2>
+        <p>
+            If you do not have reliable internet access, you may request a paper form
+            by calling the Missouri Medicaid helpline or visiting your local Department
+            of Social Services office.
+        </p>
+        <p><strong>Missouri DSS Helpline:</strong> 1-855-373-4636</p>
+    </div>
+
+    <div class="card">
+        <h2>Developer: View Database</h2>
+        <p>
+            Access the H2 database console to view all submitted records and verify
+            data integrity. (For development use only.)
+        </p>
+        <a href="/h2-console" class="btn" target="_blank" style="background:#555;">Open H2 Console</a>
+        <p style="font-size:0.85em; color:#555; margin-top:10px;">
+            JDBC URL: <code>jdbc:h2:mem:fairmeddb</code> | Username: <code>sa</code> | Password: (blank)
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    FairMed | STLCC IS-241 Sprint 2 | Missouri Medicaid Employment Verification
+</footer>
+
+</body>
+</html>

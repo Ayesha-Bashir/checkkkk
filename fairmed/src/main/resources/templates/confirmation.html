@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!--
+    confirmation.html — Submission Confirmation Page
+    Written by: [Your Name / Team Member Name]
+
+    User Stories addressed:
+    - "I want to receive a notification when my hours are verified"
+    - "I want a simple form so I can check if I am eligible"
+    Shown after a user successfully submits the application form.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>FairMed – Application Submitted</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            background-color: #f4f6f9;
+            color: #222;
+            margin: 0;
+        }
+        header {
+            background-color: #003a70;
+            color: white;
+            padding: 20px 40px;
+        }
+        header h1 { margin: 0; font-size: 1.8em; }
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .success-icon { font-size: 60px; margin-bottom: 10px; }
+        h2 { color: #003a70; }
+        .confirmation-box {
+            background-color: #e8f0fe;
+            border: 2px solid #003a70;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+            font-size: 1.1em;
+        }
+        .confirmation-number {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #003a70;
+            letter-spacing: 2px;
+        }
+        .status-approved {
+            background-color: #e8f5e9;
+            border: 2px solid #2e7d32;
+            color: #2e7d32;
+            border-radius: 8px;
+            padding: 15px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        .status-pending {
+            background-color: #fff8e1;
+            border: 2px solid #f57f17;
+            color: #f57f17;
+            border-radius: 8px;
+            padding: 15px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #003a70;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 5px 0;
+        }
+        .btn-outline {
+            background-color: white;
+            border: 2px solid #003a70;
+            color: #003a70;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>🏥 FairMed — Application Submitted</h1>
+</header>
+
+<div class="container">
+    <div class="card">
+        <div class="success-icon">✅</div>
+        <h2>Thank you, <span th:text="${firstName}">Applicant</span>!</h2>
+        <p>Your employment verification application has been received.</p>
+
+        <!-- Confirmation Number Box -->
+        <div class="confirmation-box">
+            <p style="margin:0 0 8px 0; font-weight:bold;">Your Confirmation Number:</p>
+            <div class="confirmation-number" th:text="${confirmationNumber}">FM-XXXXXX</div>
+            <p style="margin:10px 0 0 0; font-size:0.85em; color:#555;">
+                Save this number! You'll need it to check your status.
+            </p>
+        </div>
+
+        <!-- Status Display -->
+        <div class="status-approved" th:if="${status == 'APPROVED'}">
+            ✅ Status: APPROVED — Your employment hours meet the 80 hours/month requirement.
+            A notification has been queued to your email.
+        </div>
+        <div class="status-pending" th:if="${status == 'PENDING'}">
+            ⏳ Status: PENDING — Your application is under manual review.
+            You will be notified when a decision is made.
+        </div>
+
+        <!-- Navigation -->
+        <a href="/status" class="btn">Check My Status</a>
+        <a href="/" class="btn btn-outline">Back to Home</a>
+    </div>
+</div>
+</body>
+</html>

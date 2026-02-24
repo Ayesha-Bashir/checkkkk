@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<!--
+    status.html — Verification Status Check Page
+    Written by: [Your Name / Team Member Name]
+
+    User Story: "As a Medicaid applicant, I want to check my verification
+    status online so I can confirm if I was approved."
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>FairMed – Check Your Status</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            background-color: #f4f6f9;
+            color: #222;
+            margin: 0;
+        }
+        header {
+            background-color: #003a70;
+            color: white;
+            padding: 20px 40px;
+        }
+        header h1 { margin: 0; font-size: 1.8em; }
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 35px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+        h2 { color: #003a70; margin-top: 0; }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1em;
+            border: 2px solid #aaa;
+            border-radius: 6px;
+            box-sizing: border-box;
+            letter-spacing: 2px;
+        }
+        input:focus {
+            border-color: #003a70;
+            outline: none;
+        }
+        .btn {
+            background-color: #003a70;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1em;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 12px;
+        }
+        .btn:hover { background-color: #00509e; }
+
+        /* Result Card Styles */
+        .result-card {
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 10px;
+        }
+        .status-approved { background-color: #e8f5e9; border: 2px solid #2e7d32; color: #1b5e20; }
+        .status-pending  { background-color: #fff8e1; border: 2px solid #f57f17; color: #e65100; }
+        .status-denied   { background-color: #ffebee; border: 2px solid #c62828; color: #b71c1c; }
+        .status-not-found { background-color: #fce4ec; border: 2px solid #880e4f; color: #880e4f; }
+
+        .result-label { font-weight: bold; font-size: 1.1em; margin-bottom: 5px; }
+        .detail-row { margin: 8px 0; }
+        .detail-row strong { min-width: 180px; display: inline-block; }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #555;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>🏥 FairMed — Check Verification Status</h1>
+</header>
+
+<div class="container">
+
+    <!-- Search Form -->
+    <div class="card">
+        <h2>Enter Your Confirmation Number</h2>
+        <p>Your confirmation number was given to you after you submitted your application. It starts with <strong>FM-</strong></p>
+
+        <form action="/status" method="post">
+            <label for="confirmationNumber">Confirmation Number</label>
+            <input type="text" id="confirmationNumber" name="confirmationNumber"
+                   placeholder="e.g. FM-7F3A2B"
+                   style="text-transform: uppercase;"
+                   maxlength="9"/>
+            <button type="submit" class="btn">Check My Status →</button>
+        </form>
+    </div>
+
+    <!-- Result: Found -->
+    <div th:if="${found == true}" class="card">
+        <h2>Your Application Status</h2>
+
+        <!-- APPROVED -->
+        <div class="result-card status-approved" th:if="${applicant.status == 'APPROVED'}">
+            <div class="result-label">✅ APPROVED</div>
+            <p>Your employment verification has been approved. You meet the Medicaid work requirement.</p>
+        </div>
+
+        <!-- PENDING -->
+        <div class="result-card status-pending" th:if="${applicant.status == 'PENDING'}">
+            <div class="result-label">⏳ PENDING REVIEW</div>
+            <p>Your application is being reviewed. Please check back in 3–5 business days.</p>
+        </div>
+
+        <!-- DENIED -->
+        <div class="result-card status-denied" th:if="${applicant.status == 'DENIED'}">
+            <div class="result-label">❌ DENIED</div>
+            <p>Your employment verification was not approved. You may appeal this decision by contacting the Missouri DSS.</p>
+        </div>
+
+        <!-- Application Details -->
+        <div style="margin-top: 20px; color: #333;">
+            <div class="detail-row"><strong>Confirmation #:</strong> <span th:text="${applicant.confirmationNumber}"></span></div>
+            <div class="detail-row"><strong>Name:</strong> <span th:text="${applicant.firstName + ' ' + applicant.lastName}"></span></div>
+            <div class="detail-row"><strong>Employer:</strong> <span th:text="${applicant.employerName}"></span></div>
+            <div class="detail-row"><strong>Monthly Hours:</strong> <span th:text="${applicant.monthlyHoursWorked}"></span></div>
+            <div class="detail-row"><strong>Submitted Date:</strong> <span th:text="${applicant.submittedDate}"></span></div>
+            <div class="detail-row"><strong>Notification Sent:</strong>
+                <span th:if="${applicant.notificationSent}">Yes ✅</span>
+                <span th:unless="${applicant.notificationSent}">Pending</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result: Not Found -->
+    <div th:if="${found == false}" class="card">
+        <div class="result-card status-not-found">
+            <div class="result-label">❓ Not Found</div>
+            <p>No application found for confirmation number: <strong th:text="${confirmationNumber}"></strong></p>
+            <p>Please double-check the number and try again, or <a href="/apply">submit a new application</a>.</p>
+        </div>
+    </div>
+
+    <a href="/" class="back-link">← Back to Home</a>
+</div>
+</body>
+</html>
